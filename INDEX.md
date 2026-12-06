@@ -44,7 +44,10 @@ Plantillas (declaración de IA, tabla de verificación de citas): `plantillas/`.
 | «solo formato/márgenes» | sección **F** de la tarjeta |
 | «auditar sin modificar» | tarjeta + checklist; entregar solo lista de incumplimientos |
 
-## 4 · Mapa del repo
+## 4 · Enlaces directos
+Si no puedes navegar carpetas, usa los enlaces de texto plano de `README.md` (raw.githubusercontent.com).
+
+## 5 · Mapa del repo
 ```
 INDEX.md                ← este menú
 PROMPT_MAESTRO_NORMAS.md← prompt listo para copiar

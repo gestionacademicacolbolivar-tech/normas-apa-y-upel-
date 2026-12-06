@@ -1,0 +1,7 @@
+# Normas APA 7 / UPEL / Artículo de revista
+> Lee SOLO la tarjeta de la norma pedida (texto plano, autosuficiente). No navegues carpetas de github.com.
+- UPEL: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/UPEL.md
+- APA 7: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/APA7.md
+- Artículo de revista: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/REVISTA.md
+- Menú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/INDEX.md
+- Comparativa: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COMPARATIVA.md
