@@ -209,7 +209,7 @@ Comunicaciones personales · menciones generales de un sitio web o publicación 
 **Referencias:** [ ] página nueva · [ ] alfabético · [ ] sangría francesa · [ ] sin ciudad/país · [ ] sin «Recuperado de» · [ ] DOI/URL activo · [ ] todo lo citado está y viceversa
 
 
-<!-- ===== 01_COMPARATIVA_UPEL_vs_APA7_vs_REVISTA.md ===== -->
+<!-- ===== tarjetas/COMPARATIVA.md ===== -->
 # 01 · Comparativa UPEL vs APA 7 vs Artículo de revista
 
 > Las tres se parecen (carta, 2,54 cm, sangría 1,27 cm, Autor–Fecha) pero **difieren en lo siguiente**. Aplica solo la columna del perfil elegido.
@@ -245,4 +245,4 @@ Comunicaciones personales · menciones generales de un sitio web o publicación 
 ## Puntos que exigen atención
 1. **Cuarenta palabras exactas:** UPEL lo trata como corta («hasta 40»); APA y revista como larga («40 o más»). Respetar el perfil.
 2. **Mezclas típicas a evitar:** interlineado 1,5 de UPEL con n.º de página arriba de APA; paráfrasis de autores vivos en artículos de revista.
-3. **Una revista o docente puede imponer reglas propias:** tienen prioridad (ver Router, Paso 3).
+3. **Una revista o docente puede imponer reglas propias:** tienen prioridad (ver `INDEX.md`, regla de prioridad).

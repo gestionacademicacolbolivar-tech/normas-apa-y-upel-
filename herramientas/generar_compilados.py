@@ -15,7 +15,7 @@ def archivos(item):
     p = os.path.join(RAIZ, item)
     return sorted(glob.glob(p + "/*.md")) if os.path.isdir(p) else [p]
 os.makedirs(os.path.join(RAIZ, "compilados"), exist_ok=True)
-comp = ["00_ROUTER_QUE_NORMA_APLICAR.md", "01_COMPARATIVA_UPEL_vs_APA7_vs_REVISTA.md"]
+comp = ["INDEX.md", "tarjetas/COMPARATIVA.md"]
 for nombre, items in PERFILES.items():
     partes = [f"# COMPILADO — {nombre}\n\n> Generado automáticamente. Contiene todas las reglas del perfil en un solo archivo para pegar en un prompt.\n"]
     for item in items:

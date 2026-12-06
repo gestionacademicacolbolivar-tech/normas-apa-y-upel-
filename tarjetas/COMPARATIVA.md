@@ -37,4 +37,4 @@ descripcion: Diferencias clave entre UPEL, APA 7 y las normas de artículo de re
 ## Puntos que exigen atención
 1. **Cuarenta palabras exactas:** UPEL lo trata como corta («hasta 40»); APA y revista como larga («40 o más»). Respetar el perfil.
 2. **Mezclas típicas a evitar:** interlineado 1,5 de UPEL con n.º de página arriba de APA; paráfrasis de autores vivos en artículos de revista.
-3. **Una revista o docente puede imponer reglas propias:** tienen prioridad (ver Router, Paso 3).
+3. **Una revista o docente puede imponer reglas propias:** tienen prioridad (ver `INDEX.md`, regla de prioridad).
