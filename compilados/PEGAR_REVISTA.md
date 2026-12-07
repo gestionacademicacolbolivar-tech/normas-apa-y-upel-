@@ -18,9 +18,11 @@
 | CITA-C | **<40** palabras, comillas, **página obligatoria** |
 | CITA-L | **≥40**: bloque, sangría 1,27, sin comillas |
 | CITA-REF | Toda cita ↔ referencia; paráfrasis solo de autores clásicos, con página |
+| CITA-FMT | «y» (no &) · 3+ = et al. · «(citado por Autor, año, p.)» · p./pp. bien escritos |
+| CITA-PAG | Página en **toda** cita textual y paráfrasis |
 | REFS | Alfabética · francesa 1,27 · simple entre líneas y doble entre referencias · sin ciudad/país |
 | IA-DECL | Declaración de uso de IA **antes** de REFERENCIAS |
-P1: RESUMEN (150–250) · PCLAVE (4–6) · TABLAS. Turnitin ≤15 % (manual).
+P1: RESUMEN (150–250) · PCLAVE (4–6) · TABLAS · REFS-FMT · PARAF-AUT. Turnitin ≤15 % (manual).
 
 ## F · Formato
 | ID | Regla |
@@ -73,6 +75,8 @@ Alfabético · sangría francesa 1,27 · **simple entre líneas, doble entre ref
 ## ✔ Checklist rápido
 Títulos ES/EN · nota autor ≤40 · ORCID/email/adscripción/línea · resumen+abstract 150–250 · palabras clave 4–6 · tipología y estructura · citas <40/≥40 con página · paráfrasis solo clásicos · referencias APA · declaración IA · Turnitin.
 
+> Qué se mide solo y qué debes revisar tú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md
+
 
 <!-- ===== tarjetas/PROTOCOLO.md ===== -->
 # PROTOCOLO DE APLICACIÓN (obligatorio)
@@ -84,7 +88,7 @@ Títulos ES/EN · nota autor ≤40 · ORCID/email/adscripción/línea · resumen
 |---|---|---|
 | 0 | Confirmar perfil (UPEL/APA7/REVISTA), alcance y entrega. Si falta algo, **una sola pregunta** | Perfil activo |
 | 1 | **Diagnóstico**: recorrer el trabajo completo y listar cada incumplimiento por código (PAG, FUENTE, INTER, ALIN, SANG, NUM, TIT, CITA-C, CITA-L, CITA-REF, REFS…) | Lista de hallazgos |
-| 2 | **Formato global**: página, fuente, interlineado, alineación, sangría, número de página. Si puedes ejecutar código, parte de `plantillas_word/` y verifica con `herramientas/verificar_docx.py` | Formato cerrado |
+| 2 | **Formato global**: página, fuente, interlineado, alineación, sangría, número de página. Si puedes ejecutar código: **`herramientas/corregir_docx.py`** aplica el formato al .docx (sin cambiar el texto) y luego `verificar_docx.py` lo comprueba | Formato cerrado |
 | 3 | **Portada y preliminares** (y resumen/palabras clave) | Preliminares cerrados |
 | 4 | **Texto por bloques** (≈3–5 páginas por vez): títulos, párrafos, **citas** cortas/largas, tablas y figuras | Texto cerrado |
 | 5 | **Citas ↔ referencias**: cruzar una por una; formatear REFERENCIAS | Cruce cerrado |
@@ -97,13 +101,17 @@ Títulos ES/EN · nota autor ≤40 · ORCID/email/adscripción/línea · resumen
 4. Si no puedes medir algo (p. ej. un PDF o texto pegado sin formato), dilo: «no verificable aquí» y pide el .docx.
 5. Documentos largos: trabaja por bloques y **repite la verificación final** sobre el documento completo.
 
+## Cobertura
+`tarjetas/COBERTURA.md` dice qué reglas se miden solas (🟢), cuáles son heurísticas (🟡) y cuáles son **solo manuales** (🔴). Las 🔴 y 🟡 no se pueden dar por cumplidas sin evidencia: revísalas una por una.
+
 ## Herramientas (si la IA puede ejecutar código)
 ```bash
 pip install python-docx
+python3 herramientas/corregir_docx.py trabajo.docx --perfil UPEL --entrega digital   # CORRIGE el formato → *_CORREGIDO.docx + registro_cambios.md
 python3 herramientas/crear_plantillas.py                       # regenera plantillas_word/
 python3 herramientas/verificar_docx.py trabajo.docx --perfil UPEL --entrega digital   # informe ✔/✘
 ```
-Salida: tabla de controles + `APTO / NO APTO` (código de salida 1 si falla algún P0).
+Salida del verificador: tabla de controles + `APTO / NO APTO` (código 1 si falla algún P0). El corrector entrega además el **registro de cambios** (antes→después) y confirma que **no se cambió ni una palabra**. Lo que queda ✘ después de corregir (páginas, años o fuentes faltantes, citas sin referencia) es decisión humana.
 
 
 <!-- ===== tarjetas/EJEMPLOS.md ===== -->

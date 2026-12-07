@@ -18,8 +18,9 @@
 | CITA-C | **<40** palabras: comillas + (p. x) |
 | CITA-L | **≥40**: bloque, sangría **solo izq.** 1,27, sin comillas, doble espacio |
 | CITA-REF | Toda cita ↔ referencia |
+| CITA-FMT | «y» (no &) · 3+ = et al. · «como se citó en» · p./pp. · punto después del paréntesis (cita corta) y antes (bloque) |
 | REFS | Página nueva · alfabética · doble · francesa 1,27 · sin ciudad/país · con año |
-P1: TABLAS · RESUMEN (≤250) · PCLAVE.
+P1: TABLAS · RESUMEN (≤250) · PCLAVE · REFS-FMT.
 
 ## F · Formato
 | ID | Regla |
@@ -86,6 +87,8 @@ No van: comunicaciones personales, menciones generales de un sitio, discursos de
 ## ✔ Checklist rápido
 Carta+2,54 · fuente única · doble espacio · sin espacio extra · izquierda · sangría 1,27 · n.º arriba der. · títulos consecutivos · <40 comillas / ≥40 bloque · et al. 3+ · referencias francesa+doble+sin lugar · cita↔referencia coinciden.
 
+> Qué se mide solo y qué debes revisar tú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md
+
 
 <!-- ===== tarjetas/PROTOCOLO.md ===== -->
 # PROTOCOLO DE APLICACIÓN (obligatorio)
@@ -97,7 +100,7 @@ Carta+2,54 · fuente única · doble espacio · sin espacio extra · izquierda �
 |---|---|---|
 | 0 | Confirmar perfil (UPEL/APA7/REVISTA), alcance y entrega. Si falta algo, **una sola pregunta** | Perfil activo |
 | 1 | **Diagnóstico**: recorrer el trabajo completo y listar cada incumplimiento por código (PAG, FUENTE, INTER, ALIN, SANG, NUM, TIT, CITA-C, CITA-L, CITA-REF, REFS…) | Lista de hallazgos |
-| 2 | **Formato global**: página, fuente, interlineado, alineación, sangría, número de página. Si puedes ejecutar código, parte de `plantillas_word/` y verifica con `herramientas/verificar_docx.py` | Formato cerrado |
+| 2 | **Formato global**: página, fuente, interlineado, alineación, sangría, número de página. Si puedes ejecutar código: **`herramientas/corregir_docx.py`** aplica el formato al .docx (sin cambiar el texto) y luego `verificar_docx.py` lo comprueba | Formato cerrado |
 | 3 | **Portada y preliminares** (y resumen/palabras clave) | Preliminares cerrados |
 | 4 | **Texto por bloques** (≈3–5 páginas por vez): títulos, párrafos, **citas** cortas/largas, tablas y figuras | Texto cerrado |
 | 5 | **Citas ↔ referencias**: cruzar una por una; formatear REFERENCIAS | Cruce cerrado |
@@ -110,13 +113,17 @@ Carta+2,54 · fuente única · doble espacio · sin espacio extra · izquierda �
 4. Si no puedes medir algo (p. ej. un PDF o texto pegado sin formato), dilo: «no verificable aquí» y pide el .docx.
 5. Documentos largos: trabaja por bloques y **repite la verificación final** sobre el documento completo.
 
+## Cobertura
+`tarjetas/COBERTURA.md` dice qué reglas se miden solas (🟢), cuáles son heurísticas (🟡) y cuáles son **solo manuales** (🔴). Las 🔴 y 🟡 no se pueden dar por cumplidas sin evidencia: revísalas una por una.
+
 ## Herramientas (si la IA puede ejecutar código)
 ```bash
 pip install python-docx
+python3 herramientas/corregir_docx.py trabajo.docx --perfil UPEL --entrega digital   # CORRIGE el formato → *_CORREGIDO.docx + registro_cambios.md
 python3 herramientas/crear_plantillas.py                       # regenera plantillas_word/
 python3 herramientas/verificar_docx.py trabajo.docx --perfil UPEL --entrega digital   # informe ✔/✘
 ```
-Salida: tabla de controles + `APTO / NO APTO` (código de salida 1 si falla algún P0).
+Salida del verificador: tabla de controles + `APTO / NO APTO` (código 1 si falla algún P0). El corrector entrega además el **registro de cambios** (antes→después) y confirma que **no se cambió ni una palabra**. Lo que queda ✘ después de corregir (páginas, años o fuentes faltantes, citas sin referencia) es decisión humana.
 
 
 <!-- ===== tarjetas/EJEMPLOS.md ===== -->

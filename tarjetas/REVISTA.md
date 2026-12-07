@@ -19,9 +19,11 @@ fuente: Normas consolidadas para la presentación de artículos; referencias APA
 | CITA-C | **<40** palabras, comillas, **página obligatoria** |
 | CITA-L | **≥40**: bloque, sangría 1,27, sin comillas |
 | CITA-REF | Toda cita ↔ referencia; paráfrasis solo de autores clásicos, con página |
+| CITA-FMT | «y» (no &) · 3+ = et al. · «(citado por Autor, año, p.)» · p./pp. bien escritos |
+| CITA-PAG | Página en **toda** cita textual y paráfrasis |
 | REFS | Alfabética · francesa 1,27 · simple entre líneas y doble entre referencias · sin ciudad/país |
 | IA-DECL | Declaración de uso de IA **antes** de REFERENCIAS |
-P1: RESUMEN (150–250) · PCLAVE (4–6) · TABLAS. Turnitin ≤15 % (manual).
+P1: RESUMEN (150–250) · PCLAVE (4–6) · TABLAS · REFS-FMT · PARAF-AUT. Turnitin ≤15 % (manual).
 
 ## F · Formato
 | ID | Regla |
@@ -73,3 +75,5 @@ Alfabético · sangría francesa 1,27 · **simple entre líneas, doble entre ref
 
 ## ✔ Checklist rápido
 Títulos ES/EN · nota autor ≤40 · ORCID/email/adscripción/línea · resumen+abstract 150–250 · palabras clave 4–6 · tipología y estructura · citas <40/≥40 con página · paráfrasis solo clásicos · referencias APA · declaración IA · Turnitin.
+
+> Qué se mide solo y qué debes revisar tú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md

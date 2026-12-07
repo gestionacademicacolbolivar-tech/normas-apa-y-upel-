@@ -66,8 +66,8 @@ def interl_ok(p, esperado, tam):
         return abs(Length(v).pt - esperado * (tam or 12)) <= 1.5
     return abs(float(v) - esperado) <= 0.06
 
-def clasificar(doc):
-    """Devuelve lista de (parrafo, rol) con rol: cuerpo, cita_larga, ref, titulo, otro."""
+def clasificar3(doc):
+    """Devuelve lista de (parrafo, rol, contexto). rol: cuerpo, cita_larga, ref, titulo, otro. contexto: texto, refs, fin, excl."""
     out, ctx, en_tabla = [], "texto", set()
     for t in doc.tables:
         for row in t.rows:
@@ -78,18 +78,34 @@ def clasificar(doc):
         if not tx or id(p._p) in en_tabla: continue
         n = norm(tx); sn = p.style.name.lower()
         es_tit = sn.startswith("heading") or sn.startswith("título") or sn.startswith("titulo") or sn == "title"
+        if len(tx) < 40 and n in ("introduccion", "introduction"):
+            ctx = "texto"; out.append((p, "titulo", ctx)); continue
         if len(tx) < 70 and (n in MARC_REFS or n in MARC_FIN or n in MARC_EXCL):
             ctx = "refs" if n in MARC_REFS else ("fin" if n in MARC_FIN else "excl")
-            out.append((p, "titulo")); continue
+            out.append((p, "titulo", ctx)); continue
         if es_tit:
             if ctx in ("excl", "refs", "fin"): ctx = "texto"
-            out.append((p, "titulo")); continue
-        if sn == "cita larga": out.append((p, "cita_larga")); continue
-        if ctx == "refs": out.append((p, "ref")); continue
-        if ctx in ("fin", "excl"): out.append((p, "otro")); continue
-        if palabras(tx) >= 25: out.append((p, "cuerpo"))
-        else: out.append((p, "otro"))
+            out.append((p, "titulo", ctx)); continue
+        if sn == "cita larga": out.append((p, "cita_larga", ctx)); continue
+        if ctx == "refs": out.append((p, "ref", ctx)); continue
+        if ctx in ("fin", "excl"): out.append((p, "otro", ctx)); continue
+        if palabras(tx) >= 25: out.append((p, "cuerpo", ctx))
+        else: out.append((p, "otro", ctx))
     return out
+
+def clasificar(doc):
+    return [(p, r) for p, r, _ in clasificar3(doc)]
+
+def caps_formato(p):
+    """True si el texto se ve en MAYÚSCULAS por formato (all_caps) aunque esté escrito en minúsculas."""
+    runs = [r for r in p.runs if r.text.strip()]
+    if not runs: return False
+    def caps(r):
+        if r.font.all_caps: return True
+        if r.font.all_caps is False: return False
+        if r.style is not None and r.style.font.all_caps: return True
+        return any(st.font.all_caps for st in cadena_estilos(p.style))
+    return all(caps(r) for r in runs)
 
 def verificar(ruta, perfil, entrega="digital", encuadernado=False):
     reg = R[perfil]; doc = Document(ruta); inf = Informe()
@@ -162,7 +178,7 @@ def verificar(ruta, perfil, entrega="digital", encuadernado=False):
         if bool(neg) != t["negrita"]: pro.append("negrita")
         if bool(cur) != t["cursiva"]: pro.append("cursiva")
         letras = [c for c in p.text if c.isalpha()]
-        if t["mayusculas"] and letras and not all(c.isupper() for c in letras): pro.append("debe ir en MAYÚSCULAS")
+        if t["mayusculas"] and letras and not all(c.isupper() for c in letras) and not caps_formato(p): pro.append("debe ir en MAYÚSCULAS")
         if int(k) > ult + 1 and ult: saltos.append(f"N{ult}→N{k}")
         ult = int(k)
         if pro: malos.append(f"N{k} «{corto(p.text, 30)}»: " + ", ".join(pro))
@@ -244,6 +260,16 @@ def verificar(ruta, perfil, entrega="digital", encuadernado=False):
     ok = not sin_ref and not sin_cita
     inf.add("CITA-REF", "P0", "Toda cita está en REFERENCIAS y viceversa (revisión heurística)", ok if (cit or refkeys) else None,
             ("; ".join(filter(None, [f"citadas sin referencia: {sin_ref[:4]}" if sin_ref else "", f"referencias sin cita: {sin_cita[:4]}" if sin_cita else ""]))) or f"{len(cit)} cita(s) ↔ {len(refkeys)} referencia(s) coinciden")
+    # ---- Validadores profundos de citas y referencias
+    from validar_citas import validar_citas
+    prof = validar_citas(perfil, R, [t for _, t in texto_cuerpo], [p.text for p in bloques], [p.text for p in refs])
+    def fila(cod, prio, regla, lista, vacio):
+        inf.add(cod, prio, regla, not lista, f"{len(lista)} hallazgo(s): " + "; ".join(lista[:3]) if lista else vacio)
+    fila("CITA-FMT", "P0", "Formato de citas: «y» (no &), et al., 3+ autores, cita secundaria, p./pp., comas, puntuación", prof["CITA-FMT"], "sin problemas de formato detectados")
+    if perfil == "REVISTA":
+        fila("CITA-PAG", "P0", "Página en toda cita textual y paráfrasis", prof["CITA-PAG"], "todas las citas traen página")
+        fila("PARAF-AUT", "P1", "Paráfrasis solo de autores clásicos (el resto, cita textual)", prof["PARAF-AUT"], "sin paráfrasis de autores no clásicos")
+    fila("REFS-FMT", "P1", "Referencias: «y», sin «Recuperado de»/«DOI:», sin et al., a/b si repite autor-año", prof["REFS-FMT"], "sin problemas detectados")
     # ---- REVISTA
     if perfil == "REVISTA":
         textos = [norm(p.text) for p in doc.paragraphs]
@@ -298,6 +324,12 @@ def imprimir(inf, ruta, perfil, as_json=False):
     p0 = [f for f in inf.filas if f["prioridad"] == "P0"]
     fall = [f for f in p0 if f["resultado"] is False]; nov = [f for f in p0 if f["resultado"] is None]
     print(f"\n**P0:** {len(p0) - len(fall) - len(nov)} ✔ · {len(fall)} ✘ · {len(nov)} sin verificar" + ("  →  APTO" if not fall and not nov else ("  →  NO APTO" if fall else "  →  REVISAR a mano los '?'")))
+    cob = os.path.join(AQUI, "cobertura.json")
+    if os.path.exists(cob):
+        man = json.load(open(cob, encoding="utf-8")).get("manual", {}).get(perfil, [])
+        if man:
+            print("\n**Revisión MANUAL obligatoria (el script no puede verificarlo):**")
+            for m in man: print(f"- {m}")
     print("\nLimitaciones: verifica formato y coincidencias heurísticas; no juzga fidelidad de paráfrasis ni de citas textuales.")
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ Repositorio para **aplicar normas con una IA gastando pocos tokens**.
 | Revista · Turnitin e IA | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/articulos_revista/05_revision_turnitin_ia.md |
 | Plantillas de declaraciones | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas/declaraciones.md |
 
+| Cobertura de reglas (qué es manual) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md |
 | — | — |
 | Protocolo | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/PROTOCOLO.md |
 | Ejemplos ✔/✘ | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/EJEMPLOS.md |
@@ -47,7 +48,7 @@ Repositorio para **aplicar normas con una IA gastando pocos tokens**.
 | 2 | `upel/`, `apa7/`, `articulos_revista/`, `plantillas/` | Detalle por tema |
 | 3 | `compilados/` | `PEGAR_<norma>` (tarjeta+protocolo+ejemplos) y `COMPILADO_<norma>` (todo el detalle) |
 | ★ | `plantillas_word/` | Plantillas Word con el formato ya configurado |
-| ★ | `herramientas/` | `verificar_docx.py` (informe ✔/✘), `crear_plantillas.py`, `reglas.json` |
+| ★ | `herramientas/` | `corregir_docx.py` (corrige el formato del .docx), `verificar_docx.py` (informe ✔/✘), `validar_citas.py`, `reglas.json` |
 | ★ | `pruebas/` | Documento con errores sembrados + prueba de regresión |
 | 4 | `fuentes_md/`, `originales/` | Conversión fiel y PDF/DOCX originales (solo verificar) |
 

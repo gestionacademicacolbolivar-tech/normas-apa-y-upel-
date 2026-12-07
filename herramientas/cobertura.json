@@ -1,0 +1,698 @@
+{
+ "_nota": "Fuente de tarjetas/COBERTURA.md y de la sección «Revisión MANUAL» del verificador. Edita aquí y ejecuta generar_cobertura.py",
+ "reglas": [
+  {
+   "perfil": "UPEL",
+   "id": "F1",
+   "regla": "Carta · márgenes 2,54 (izq. 3 cm encuadernado) · vertical",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "PAG",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F2",
+   "regla": "Fuente 12 pt: Calibri/Arial/Minion (digital) · TNR/Georgia (impreso)",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "FUENTE",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F3",
+   "regla": "Interlineado 1,5 + 18 pt entre párrafos · justificado",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "INTER, ALIN",
+   "nota": "mide solo párrafos de cuerpo (≥25 palabras)"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F4",
+   "regla": "Sangría 1.ª línea 1,27 cm",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "SANG",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F5",
+   "regla": "N.º abajo a la derecha, visible desde Introducción",
+   "verif": "heur",
+   "corr": "auto",
+   "ctrl": "NUM",
+   "nota": "verifica campo PAGE, lugar y alineación; que los preliminares no muestren número se revisa a mano"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F6",
+   "regla": "Sin subrayado; hipervínculos negros; cursiva/negrita según uso",
+   "verif": "heur",
+   "corr": "auto",
+   "ctrl": "SUBR",
+   "nota": "solo subrayado; el uso correcto de cursiva y comillas es manual"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F7",
+   "regla": "Pasado/antepresente, sin gerundios, persona gramatical",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "GERUNDIO",
+   "nota": "solo gerundios (aviso P2)"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "F8",
+   "regla": "Enumeraciones (a); (b) / 1. 2.",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "T",
+   "regla": "Títulos N1–N5 (alineación, negrita, cursiva, MAYÚSC., punto en N4/N5)",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "TIT",
+   "nota": "el verificador exige estilos Heading 1–3 y «N4 run»/«N5 run»; el corrector detecta como título los párrafos en negrita, cortos y sin punto, y les asigna el nivel (revisa el nivel)"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "P1",
+   "regla": "Portada completa y en orden (logos, instituto, línea, título ≤25 palabras, autor/tutor, fecha)",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "P2",
+   "regla": "Orden de preliminares, dedicatoria/agradecimiento ≤1 pág., listas de tablas y figuras",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "P3",
+   "regla": "Resumen ≤250 palabras; 3–5 descriptores alfabéticos",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "RESUMEN, PCLAVE",
+   "nota": "el formato del resumen (sin sangría, sencillo) lo corrige el corrector"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "P4",
+   "regla": "Estructura (Introducción, I–VI, Referencias, Anexos) y extensión máxima",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C1",
+   "regla": "Narrativa / parentética / énfasis en el año",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C3",
+   "regla": "Textual hasta 40 palabras: comillas + (p. x) o s/n",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-C",
+   "nota": "no inventa páginas: las señala"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C4",
+   "regla": "Textual >40: bloque, 10 pt, sencillo, sangría 1,27 izq. y der., sin comillas",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "CITA-L",
+   "nota": "divide el párrafo, quita comillas y aplica «Cita larga»"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C5",
+   "regla": "Cita >500 palabras: nota de permiso",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C6",
+   "regla": "s/n · omisión … / …. · (sic) · énfasis añadido",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": "s/n y abreviaturas de página sí; omisión, (sic) y énfasis son manuales"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C7",
+   "regla": "2 autores «y» · 3+ et al. · mismo apellido · a/b",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT, REFS-FMT",
+   "nota": "«&», et al. mal escrito, 3+ autores completos, falta de coma; a/b en referencias"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C8",
+   "regla": "Cita secundaria «como se citó en»",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C9",
+   "regla": "Comunicación personal: fuera de referencias, con fecha completa",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C10",
+   "regla": "Sin fecha s.f. · sin autor · autor corporativo con sigla",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C11",
+   "regla": "Ley, traducida, clásica, versos, IA",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C12",
+   "regla": "Tabla/figura ajena con fuente",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "C13",
+   "regla": "Toda cita está en referencias y viceversa",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "CITA-REF",
+   "nota": "heurístico: puede fallar con autores corporativos o apellidos compuestos"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "R1",
+   "regla": "REFERENCIAS: página nueva, alfabética, sencillo + 15 pt, sangría francesa, justificada, con año",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "REFS",
+   "nota": "incluye reordenar alfabéticamente"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "R2",
+   "regla": "Patrón correcto por tipo de fuente (libro, revista, tesis, web, ley…)",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "REFS-FMT",
+   "nota": "solo señales: «&», «Recuperado de», «DOI:», et al., duplicados autor-año"
+  },
+  {
+   "perfil": "UPEL",
+   "id": "TB1",
+   "regla": "Tablas: solo líneas horizontales, 10 pt",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "TABLAS",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "TB2",
+   "regla": "«Tabla N» negrita, título en cursiva, Nota., mención previa en el texto",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "UPEL",
+   "id": "E",
+   "regla": "Ética, plagio, uso de IA, originalidad",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F1",
+   "regla": "Carta · márgenes 2,54",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "PAG",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F2",
+   "regla": "Una sola fuente: TNR 12 · Georgia 11 · Calibri 11 · Arial 11 · Lucida 10 · Computer Modern 10",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "FUENTE",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F3",
+   "regla": "Interlineado doble · 0 pt extra entre párrafos",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "INTER",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F4",
+   "regla": "Alineado a la izquierda",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "ALIN",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F5",
+   "regla": "Sangría 1,27 cm",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "SANG",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F6",
+   "regla": "N.º arriba a la derecha, todas las páginas",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "NUM",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F7",
+   "regla": "Titulillo (profesional) ≤50 caracteres MAYÚSCULAS",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "F8",
+   "regla": "Excepciones: tablas, notas al pie, ecuaciones",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "P1",
+   "regla": "Portada estudiante/profesional y orden del documento",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "P2",
+   "regla": "Resumen ≤250 palabras; palabras clave en cursiva",
+   "verif": "heur",
+   "corr": "auto",
+   "ctrl": "RESUMEN, PCLAVE",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "P3",
+   "regla": "Apéndices en página aparte, etiqueta y título centrados",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "T",
+   "regla": "Títulos N1–N5 consecutivos, sin numerar",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "TIT",
+   "nota": "el criterio de mayúsculas en español (oración vs. capitalizado) es manual"
+  },
+  {
+   "perfil": "APA7",
+   "id": "C2",
+   "regla": "Textual <40: comillas + (p. x)",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-C",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C3",
+   "regla": "Textual ≥40: bloque, sangría solo izq., sin comillas, doble espacio",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "CITA-L, CITA-FMT",
+   "nota": "el punto antes del paréntesis lo señala CITA-FMT"
+  },
+  {
+   "perfil": "APA7",
+   "id": "C4",
+   "regla": "Paráfrasis con autor y año",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C5",
+   "regla": "2 autores «y» · 3+ et al. · corporativo con sigla",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C6",
+   "regla": "Varias obras en un paréntesis (orden alfabético, «;»)",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C7",
+   "regla": "Sin autor · sin fecha · sin página (párr.)",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C8",
+   "regla": "Cita de una cita «como se citó en»",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C9",
+   "regla": "Comunicación personal fuera de referencias",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "C10",
+   "regla": "Toda cita está en referencias y viceversa",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "CITA-REF",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "R1",
+   "regla": "Referencias: página nueva, alfabética, doble, sangría francesa, sin ciudad/país, con año",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "REFS",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "R2",
+   "regla": "Patrón por tipo de fuente",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "REFS-FMT",
+   "nota": "«&», «Recuperado de», «DOI:», et al., duplicados"
+  },
+  {
+   "perfil": "APA7",
+   "id": "TB1",
+   "regla": "Tablas: solo líneas horizontales",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "TABLAS",
+   "nota": ""
+  },
+  {
+   "perfil": "APA7",
+   "id": "TB2",
+   "regla": "Etiqueta negrita, título cursiva, Nota., atribución y permisos",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "F1",
+   "regla": "Márgenes 2,54 · TNR 12 o Arial 11 · doble · justificado · sangría 1,27 · n.º arriba derecha",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "PAG, FUENTE, INTER, ALIN, SANG, NUM",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "F2",
+   "regla": "Título ES/EN centrado, negrita, 14–16 pt",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "F3",
+   "regla": "Autor con nota al pie ≤40 palabras, 10 pt",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "F4",
+   "regla": "ORCID, email, adscripción, línea de investigación",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "F5",
+   "regla": "Resumen y Abstract 150–250 palabras",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "RESUMEN",
+   "nota": "el formato (sin sangría, 11 pt) lo corrige el corrector"
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "F6",
+   "regla": "Palabras clave / Key words 4–6",
+   "verif": "auto",
+   "corr": "no",
+   "ctrl": "PCLAVE",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "S1",
+   "regla": "Tipología (ensayo sin subtítulos, IMRD), páginas, «revisión/estado del arte» en el título",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C1",
+   "regla": "Citas transcritas a mano y verificadas contra la fuente",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C2",
+   "regla": "Corta <40 con comillas · larga ≥40 en bloque",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "CITA-C, CITA-L",
+   "nota": "CITA-C solo señala (no inventa páginas)"
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C3",
+   "regla": "Página obligatoria en toda cita textual y paráfrasis",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-PAG",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C4",
+   "regla": "Paráfrasis solo de autores clásicos; vivos → cita textual",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "PARAF-AUT",
+   "nota": "usa una lista de clásicos en reglas.json; es un aviso P1, la decisión es tuya"
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C5",
+   "regla": "Segunda mano «(citado por Autor, año, p.)»",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C6",
+   "regla": "2 autores «y» · 3+ et al.",
+   "verif": "heur",
+   "corr": "señala",
+   "ctrl": "CITA-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "C7",
+   "regla": "Toda cita está en referencias y viceversa",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "CITA-REF",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "R1",
+   "regla": "Referencias APA 7: alfabética, sangría francesa, simple + doble entre entradas",
+   "verif": "auto",
+   "corr": "auto",
+   "ctrl": "REFS",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "R2",
+   "regla": "Patrón por tipo de fuente",
+   "verif": "heur",
+   "corr": "no",
+   "ctrl": "REFS-FMT",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "D1",
+   "regla": "Declaración de uso de IA antes de REFERENCIAS",
+   "verif": "auto",
+   "corr": "no",
+   "ctrl": "IA-DECL",
+   "nota": "el texto de la declaración lo escribes tú (plantillas/declaraciones.md)"
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "D2",
+   "regla": "Declaración de originalidad y cesión de derechos",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  },
+  {
+   "perfil": "REVISTA",
+   "id": "D3",
+   "regla": "Turnitin ≤15 % (sin referencias ni coincidencias ≤9 palabras)",
+   "verif": "manual",
+   "corr": "no",
+   "ctrl": "—",
+   "nota": ""
+  }
+ ],
+ "manual": {
+  "UPEL": [
+   "Portada completa y en orden; título ≤25 palabras; preliminares en su orden y página de aceptación",
+   "Estructura (Introducción, I–VI, anexos) y extensión máxima del nivel",
+   "Que los preliminares NO muestren número de página y la Introducción sí (el script verifica el campo, no lo que ves)",
+   "Citas: omisión (…/….), (sic), énfasis añadido, comunicación personal, ley/traducida/clásica, tablas y figuras ajenas con fuente",
+   "Referencias: patrón correcto por tipo de fuente (libro, tesis, web…), cursivas y «Editorial - País»",
+   "Nivel de cada título detectado por formato (el corrector lo adivina por alineación/mayúsculas) y títulos N4/N5",
+   "Fidelidad de cada cita textual y de cada paráfrasis a la fuente; ética y plagio"
+  ],
+  "APA7": [
+   "Portada (estudiante o profesional) y titulillo",
+   "Criterio de mayúsculas de los títulos en español",
+   "Paráfrasis fiel y citas con varias obras ordenadas alfabéticamente",
+   "Referencias: patrón correcto por tipo de fuente y DOI/URL activo",
+   "Tablas y figuras: etiqueta en negrita, título en cursiva, Nota., atribución y permisos",
+   "Fidelidad de cada cita textual y de cada paráfrasis a la fuente"
+  ],
+  "REVISTA": [
+   "Título ES/EN (14–16 pt, negrita, centrado), nota del autor ≤40 palabras, ORCID, email, adscripción, línea de investigación",
+   "Tipología correcta, estructura IMRD y subtítulos (el ensayo no lleva), páginas, «revisión/estado del arte» en el título",
+   "Transcripción manual de cada cita textual y verificación contra la fuente primaria",
+   "Decidir qué paráfrasis son de autores clásicos y cuáles deben ser cita textual",
+   "Contenido de las declaraciones de IA y de originalidad; Turnitin ≤15 %",
+   "Referencias: patrón correcto por tipo de fuente"
+  ]
+ }
+}

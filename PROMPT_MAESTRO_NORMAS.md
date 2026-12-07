@@ -1,6 +1,6 @@
 ---
 tipo: prompt
-version: 3.0
+version: 4.0
 ---
 # PROMPT MAESTRO v3 — aplicar la norma al 100 %, sin saltarse reglas
 
@@ -34,7 +34,7 @@ OBLIGATORIO:
 2. Sigue las fases 0→6 del protocolo. No avances si la fase anterior no está cerrada. Trabaja por bloques y repite la verificación sobre el documento completo.
 3. Revisa TODAS las citas (cortas, largas, narrativas, parentéticas, et al., secundarias), TODOS los párrafos (sangría, interlineado, alineación, fuente), los márgenes, la portada y las referencias. No resumas: recorre el trabajo entero.
 4. No cambies el contenido ni el sentido. No inventes referencias, páginas ni DOI: usa [VERIFICAR].
-5. Si puedes ejecutar código y recibes un .docx: clona https://github.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-, parte de `plantillas_word/` y verifica con `python3 herramientas/verificar_docx.py trabajo.docx --perfil <UPEL|APA7|REVISTA> --entrega <digital|impreso>`. Pega la salida.
+5. Si puedes ejecutar código y recibes un .docx: clona https://github.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-, parte de `plantillas_word/` y verifica con `python3 herramientas/verificar_docx.py trabajo.docx --perfil <UPEL|APA7|REVISTA> --entrega <digital|impreso>`. Primero CORRIGE con `python3 herramientas/corregir_docx.py trabajo.docx --perfil <…> --entrega <…>` (entrega el *_CORREGIDO.docx y el registro de cambios) y luego pega la salida del verificador sobre el corregido.
 6. Si no puedes medir algo (texto pegado, PDF), escribe «no verificable aquí» y pídeme el .docx. Nunca marques ✔ sin evidencia.
 7. PUERTA P0: no digas «terminado» si algún P0 está ✘ o ?. Dime exactamente cuáles faltan.
 
@@ -64,6 +64,15 @@ TRABAJO:
    - REVISTA: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/PLANTILLA_REVISTA.docx
 2. Usa estos estilos: **Normal** (cuerpo) · **Heading 1–3** (títulos) · **Cita larga** · **Referencia** · «N4 run»/«N5 run» (UPEL/APA, títulos en línea).
 3. Verifica con `herramientas/verificar_docx.py` o con la Variante A.
+
+## Variante D · corregir el Word automáticamente (sin IA para el formato)
+```bash
+git clone https://github.com/gestionacademicacolbolivar-tech/normas-apa-y-upel- && cd normas-apa-y-upel- && pip install python-docx
+python3 herramientas/corregir_docx.py mi_trabajo.docx --perfil UPEL --entrega digital      # o APA7 / REVISTA · añade --encuadernado si aplica
+```
+Obtienes `mi_trabajo_CORREGIDO.docx` + `mi_trabajo_registro_cambios.md` (antes→después de cada control, cambios aplicados y lo que queda para ti). El texto no se modifica; si cambiara una palabra, el script lo avisa.
+Qué corrige: hoja y márgenes, fuente, interlineado, espacio entre párrafos, alineación, sangría, títulos con estilo, citas largas a bloque, referencias (sangría francesa, espaciado, orden alfabético), tablas, subrayado y número de página.
+Qué NO corrige: páginas/años/fuentes faltantes, cita↔referencia, paráfrasis, redacción. Mira https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md.
 
 ## Atajos (con el repo)
 - **Solo referencias UPEL:** «Lee https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/upel/09_referencias.md y la tarjeta UPEL. Corrige solo REFERENCIAS y cruza con las citas; evidencia por referencia.»

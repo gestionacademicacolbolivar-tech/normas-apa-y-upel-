@@ -19,8 +19,9 @@ fuente: Guía normas-apa.org (57 pp.) + Manual Javeriano (37 pp.)
 | CITA-C | **<40** palabras: comillas + (p. x) |
 | CITA-L | **≥40**: bloque, sangría **solo izq.** 1,27, sin comillas, doble espacio |
 | CITA-REF | Toda cita ↔ referencia |
+| CITA-FMT | «y» (no &) · 3+ = et al. · «como se citó en» · p./pp. · punto después del paréntesis (cita corta) y antes (bloque) |
 | REFS | Página nueva · alfabética · doble · francesa 1,27 · sin ciudad/país · con año |
-P1: TABLAS · RESUMEN (≤250) · PCLAVE.
+P1: TABLAS · RESUMEN (≤250) · PCLAVE · REFS-FMT.
 
 ## F · Formato
 | ID | Regla |
@@ -86,3 +87,5 @@ No van: comunicaciones personales, menciones generales de un sitio, discursos de
 
 ## ✔ Checklist rápido
 Carta+2,54 · fuente única · doble espacio · sin espacio extra · izquierda · sangría 1,27 · n.º arriba der. · títulos consecutivos · <40 comillas / ≥40 bloque · et al. 3+ · referencias francesa+doble+sin lugar · cita↔referencia coinciden.
+
+> Qué se mide solo y qué debes revisar tú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md

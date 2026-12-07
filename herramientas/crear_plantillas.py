@@ -66,6 +66,10 @@ def bordes_tabla(tabla):
         if val == "single":
             e.set(qn("w:sz"), "8"); e.set(qn("w:color"), "000000")
         b.append(e)
+    for tag in ("shd", "tblLayout", "tblCellMar", "tblLook", "tblCaption", "tblDescription"):
+        ref = tblPr.find(qn("w:" + tag))
+        if ref is not None:
+            ref.addprevious(b); return
     tblPr.append(b)
 
 def config_pagina(sec, reg, encuadernado):
@@ -86,7 +90,10 @@ def estilos(doc, perfil, fuente, tam):
             cs.font.name = fuente; cs.font.size = Pt(tam)
             cs.font.bold = t["negrita"]; cs.font.italic = t["cursiva"]
             continue
-        h = doc.styles[f"Heading {k}"]
+        try:
+            h = doc.styles[f"Heading {k}"]
+        except KeyError:
+            h = doc.styles.add_style(f"Heading {k}", ST.PARAGRAPH); h.base_style = doc.styles["Normal"]
         set_font(h, fuente, tam, bold=t["negrita"], italic=t["cursiva"])
         para_fmt(h, t["alin"], reg["interlineado"], t.get("antes_pt", 0), t.get("despues_pt", 0), izq=t["sangria_cm"], keep=True)
         h.paragraph_format.first_line_indent = Cm(0)
@@ -137,6 +144,8 @@ def tabla_ejemplo(doc, perfil):
 
 def construir(perfil, fuente, tam, salida, encuadernado):
     doc = Document()
+    z = doc.settings.element.find(qn("w:zoom"))
+    if z is not None and z.get(qn("w:percent")) is None: z.set(qn("w:percent"), "100")
     reg = estilos(doc, perfil, fuente, tam)
     sec = doc.sections[0]; config_pagina(sec, reg, encuadernado)
     num = reg["num_pagina"]
@@ -191,11 +200,13 @@ def construir(perfil, fuente, tam, salida, encuadernado):
         q = doc.add_paragraph(style="Normal"); r = q.add_run("Subtítulo de nivel 5."); r.style = doc.styles["N5 run"]
         q.add_run(" El texto continúa en la misma línea del subtítulo. " + CUERPO)
     # Citas
+    parafrasis = ("Una paráfrasis de un autor clásico lleva autor, año y página (Vygotsky, 2008, p. 87)." if perfil == "REVISTA"
+                  else "Una paráfrasis lleva solo autor y año (Ojeda, 2022).")
     p(doc, "Una cita textual corta va entre comillas dentro del párrafo: según Esteves (2024), «la forma es parte del rigor académico» (p. 12). "
-           "Una paráfrasis lleva solo autor y año (Ojeda, 2022). Reemplaza estos ejemplos por tus propias citas y verifica que cada una esté en las referencias.")
+           + parafrasis + " Reemplaza estos ejemplos por tus propias citas y verifica que cada una esté en las referencias.")
     p(doc, "Una cita de más de 40 palabras va en bloque aparte, con el estilo «Cita larga», sin comillas:")
     p(doc, "Ojeda (2022) sostiene que el formato de un trabajo académico no es un asunto cosmético sino una condición de legibilidad y de verificación de las fuentes, "
-           "pues permite que cualquier lector identifique con rapidez de dónde proviene cada idea y qué parte pertenece al autor del trabajo (p. 45).", "Cita larga")
+           "pues permite que cualquier lector identifique con rapidez de dónde proviene cada idea y qué parte pertenece al autor del trabajo" + (" (p. 45)." if perfil == "UPEL" else ". (p. 45)"), "Cita larga")
     tabla_ejemplo(doc, perfil)
     if perfil == "REVISTA":
         p(doc, "Declaración de uso de inteligencia artificial", "Heading 1")
@@ -203,7 +214,8 @@ def construir(perfil, fuente, tam, salida, encuadernado):
     salto(doc)
     p(doc, "REFERENCIAS" if perfil != "APA7" else "Referencias", "Heading 1")
     for e in ["Esteves, M. (2024). *Título del libro de ejemplo*. Editorial - País." if perfil == "UPEL" else "Esteves, M. (2024). *Título del libro de ejemplo*. Editorial.",
-              "Ojeda, L. (2022). Título del artículo de ejemplo. *Nombre de la Revista*, 10(2), 1-20."]:
+              "Ojeda, L. (2022). Título del artículo de ejemplo. *Nombre de la Revista*, 10(2), 1-20."] + (
+              ["Vygotsky, L. (2008). *El desarrollo de los procesos psicológicos superiores*. Crítica."] if perfil == "REVISTA" else []):
         par = doc.add_paragraph(style="Referencia")
         partes = e.split("*")
         for i, t in enumerate(partes):

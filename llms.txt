@@ -9,3 +9,5 @@
 - Ejemplos: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/EJEMPLOS.md
 - Plantillas Word: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/
 - Verificador: herramientas/verificar_docx.py (python-docx)
+- Cobertura (qué se verifica/corrige y qué es manual): https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md
+- Corrector automático: herramientas/corregir_docx.py (python-docx)

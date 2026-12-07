@@ -19,8 +19,9 @@ fuente: Manual UPEL 7.ª ed. 2024/2025
 | CITA-C | Textual **hasta 40** palabras: comillas + (p. x) o s/n |
 | CITA-L | **>40**: bloque aparte, 10 pt, sencillo, sangría 1,27 **izq. y der.**, sin comillas |
 | CITA-REF | Toda cita está en REFERENCIAS y toda referencia está citada |
+| CITA-FMT | «y» (no &) · 3+ autores = et al. · «como se citó en» · p./pp. bien escritos · sin página = s/n |
 | REFS | Página nueva · alfabética · sencillo + 15 pt · francesa 1,27 · justificada · con año |
-P1: TABLAS (solo líneas horizontales) · SUBR (sin subrayado) · RESUMEN (≤250) · PCLAVE (≤5 alfabéticos). P2: GERUNDIO.
+P1: TABLAS (solo líneas horizontales) · SUBR (sin subrayado) · RESUMEN (≤250) · PCLAVE (≤5 alfabéticos) · REFS-FMT. P2: GERUNDIO.
 
 ## F · Formato
 | ID | Regla |
@@ -94,3 +95,5 @@ Plagio: clonación, mosaico, copiado y pegado, remix, búsqueda y reemplazo, aut
 
 ## ✔ Checklist rápido
 Carta+márgenes · 12 pt · 1,5+18 pt · justificado · sangría 1,27 · n.º abajo der. · títulos N1–N5 · resumen ≤250 · cita >40 en bloque 10 pt · s/n · como se citó en · REFERENCIAS nueva pág. + 15 pt + francesa · cita↔referencia coinciden.
+
+> Qué se mide solo y qué debes revisar tú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md
