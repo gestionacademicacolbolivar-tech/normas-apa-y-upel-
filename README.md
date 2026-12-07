@@ -29,6 +29,7 @@ Repositorio para **aplicar normas con una IA gastando pocos tokens**.
 | Plantillas de declaraciones | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas/declaraciones.md |
 
 | Cobertura de reglas (qué es manual) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COBERTURA.md |
+| **Skill de Claude (ZIP para subir)** | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/skill/normas-apa-upel.zip |
 | — | — |
 | Protocolo | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/PROTOCOLO.md |
 | Ejemplos ✔/✘ | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/EJEMPLOS.md |
@@ -47,6 +48,7 @@ Repositorio para **aplicar normas con una IA gastando pocos tokens**.
 | 1 | `tarjetas/` | Una tarjeta autosuficiente por norma + comparativa |
 | 2 | `upel/`, `apa7/`, `articulos_revista/`, `plantillas/` | Detalle por tema |
 | 3 | `compilados/` | `PEGAR_<norma>` (tarjeta+protocolo+ejemplos) y `COMPILADO_<norma>` (todo el detalle) |
+| ★ | `skill/` | **Skill de Claude** (`normas-apa-upel.zip`) para que Claude aplique la norma solo y ejecute el corrector. Instrucciones: `skill/LEEME.md` |
 | ★ | `plantillas_word/` | Plantillas Word con el formato ya configurado |
 | ★ | `herramientas/` | `corregir_docx.py` (corrige el formato del .docx), `verificar_docx.py` (informe ✔/✘), `validar_citas.py`, `reglas.json` |
 | ★ | `pruebas/` | Documento con errores sembrados + prueba de regresión |

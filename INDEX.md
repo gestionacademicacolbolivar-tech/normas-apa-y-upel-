@@ -21,6 +21,7 @@ Cada tarjeta es **autosuficiente** (formato, títulos, citas, referencias, tabla
 | `tarjetas/EJEMPLOS.md` | Correcto/incorrecto de citas, referencias, títulos |
 | `plantillas_word/` | Plantillas .docx con el formato ya configurado (UPEL digital/impreso, APA7, REVISTA) |
 | `tarjetas/COBERTURA.md` | Qué reglas se miden/corrigen solas (🟢🟡) y cuáles son solo manuales (🔴) |
+| `skill/normas-apa-upel.zip` | Skill de Claude: súbela a Claude y aplica la norma sola (ver `skill/LEEME.md`) |
 | `herramientas/corregir_docx.py` | **Corrige** el formato de tu .docx (sin cambiar el texto) y genera el registro de cambios |
 | `herramientas/verificar_docx.py` | Mide el .docx y da ✔/✘ por control (PAG, FUENTE, INTER, ALIN, SANG, NUM, TIT, CITA-C, CITA-L, CITA-REF, REFS…) |
 | `plantillas/informe_cumplimiento.md` | Formato del informe final con evidencia |
@@ -68,6 +69,7 @@ upel/ apa7/ articulos_revista/ plantillas/   ← detalle por tema (nivel 2)
 compilados/             ← PEGAR_<norma> (tarjeta+protocolo+ejemplos) y COMPILADO_<norma> (todo el detalle)
 plantillas_word/        ← .docx con formato ya configurado
 herramientas/           ← corregir_docx.py · verificar_docx.py · validar_citas.py · reglas.json · cobertura.json · crear_plantillas.py · generar_*.py
+skill/                  ← Skill de Claude (carpeta + ZIP)
 pruebas/                ← documento con errores sembrados + prueba de regresión
 fuentes_md/ originales/ ← conversiones y PDF/DOCX originales (solo verificar)
 ```

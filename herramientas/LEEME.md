@@ -8,6 +8,7 @@
 | `validar_citas.py` | Validadores de citas/referencias (los usa el verificador): «&», et al., 3+ autores, cita secundaria, p./pp., s/n, punto en cita, página obligatoria y paráfrasis (REVISTA) |
 | `cobertura.json` + `generar_cobertura.py` | Matriz de cobertura → `tarjetas/COBERTURA.md` |
 | `verificar_docx.py` | Mide un .docx y entrega informe ✔/✘/? por control con evidencia. Código de salida 1 si falla algún P0 |
+| `generar_skill.py` | Construye el **Skill de Claude** (`skill/normas-apa-upel/` y su ZIP) desde el repo |
 | `generar_compilados.py` | Regenera `compilados/` |
 | `../pruebas/probar_verificador.py` | Prueba de regresión: plantillas = APTO · errores sembrados (UPEL, APA7, REVISTA) = detectados · corrector deja el formato ✔ y el texto intacto |
 
