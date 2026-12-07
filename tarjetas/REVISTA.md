@@ -6,6 +6,23 @@ fuente: Normas consolidadas para la presentación de artículos; referencias APA
 # TARJETA ARTÍCULO DE REVISTA (perfil activo)
 > **REGLA ANTI-CONFUSIÓN:** aplica SOLO lo de esta tarjeta (ya incluye lo necesario de APA 7). No uses reglas de UPEL. Si falta un dato → `[VERIFICAR]`.
 
+## 🔴 P0 · NO NEGOCIABLES (cierra todos antes de entregar; códigos = los del verificador)
+| Cód. | Debe cumplirse (Artículo de revista) |
+|---|---|
+| PAG | Carta · márgenes 2,54 |
+| FUENTE | Times New Roman 12 o Arial 11 |
+| INTER | **Doble** · 0 pt extra entre párrafos |
+| ALIN | **Justificado** |
+| SANG | 1,27 cm en 1.ª línea |
+| NUM | **Arriba a la derecha** |
+| TIT | Títulos coherentes con la tipología (ensayo sin subtítulos) |
+| CITA-C | **<40** palabras, comillas, **página obligatoria** |
+| CITA-L | **≥40**: bloque, sangría 1,27, sin comillas |
+| CITA-REF | Toda cita ↔ referencia; paráfrasis solo de autores clásicos, con página |
+| REFS | Alfabética · francesa 1,27 · simple entre líneas y doble entre referencias · sin ciudad/país |
+| IA-DECL | Declaración de uso de IA **antes** de REFERENCIAS |
+P1: RESUMEN (150–250) · PCLAVE (4–6) · TABLAS. Turnitin ≤15 % (manual).
+
 ## F · Formato
 | ID | Regla |
 |---|---|

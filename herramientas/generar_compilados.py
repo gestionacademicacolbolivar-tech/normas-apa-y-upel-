@@ -4,6 +4,7 @@ Uso (desde la raíz del repo): python3 herramientas/generar_compilados.py
 """
 import glob, os, re
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PEGAR = {"UPEL": "tarjetas/UPEL.md", "APA7": "tarjetas/APA7.md", "REVISTA": "tarjetas/REVISTA.md"}
 PERFILES = {
     "UPEL": ["upel"],
     "APA7": ["apa7"],
@@ -26,5 +27,14 @@ for nombre, items in PERFILES.items():
     cmp_ = os.path.join(RAIZ, comp[1])
     partes.append("\n\n<!-- ===== " + comp[1] + " ===== -->\n" + quitar_frontmatter(open(cmp_, encoding="utf-8").read()))
     salida = os.path.join(RAIZ, "compilados", f"COMPILADO_{nombre}.md")
+    open(salida, "w", encoding="utf-8").write("".join(partes))
+    print(salida, os.path.getsize(salida), "bytes")
+
+# PEGAR_<NORMA>.md = tarjeta + protocolo + ejemplos (lo mínimo para pegar en un chat sin internet)
+for nombre, tarjeta in PEGAR.items():
+    partes = [f"# NORMAS A APLICAR — {nombre}\n"]
+    for rel in (tarjeta, "tarjetas/PROTOCOLO.md", "tarjetas/EJEMPLOS.md"):
+        partes.append(f"\n\n<!-- ===== {rel} ===== -->\n" + quitar_frontmatter(open(os.path.join(RAIZ, rel), encoding="utf-8").read()))
+    salida = os.path.join(RAIZ, "compilados", f"PEGAR_{nombre}.md")
     open(salida, "w", encoding="utf-8").write("".join(partes))
     print(salida, os.path.getsize(salida), "bytes")

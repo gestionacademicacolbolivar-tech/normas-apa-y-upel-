@@ -6,6 +6,22 @@ fuente: Manual UPEL 7.ª ed. 2024/2025
 # TARJETA UPEL (perfil activo)
 > **REGLA ANTI-CONFUSIÓN:** aplica SOLO lo de esta tarjeta. No uses interlineado doble, texto a la izquierda, n.º arriba ni «citado por» de APA/Revista. Si falta un dato → `[VERIFICAR]`.
 
+## 🔴 P0 · NO NEGOCIABLES (cierra todos antes de entregar; códigos = los del verificador)
+| Cód. | Debe cumplirse (UPEL) |
+|---|---|
+| PAG | Carta · márgenes 2,54 (izq. 3 cm si va encuadernado) · vertical |
+| FUENTE | Digital: Calibri/Arial/Minion 12 · Impreso: Times New Roman/Georgia 12 |
+| INTER | Interlineado 1,5 + 18 pt entre párrafos |
+| ALIN | Justificado |
+| SANG | Sangría de 1.ª línea 1,27 cm |
+| NUM | Abajo a la derecha; se cuenta desde portada y se **ve desde Introducción** |
+| TIT | N1–N5 exactos (ver T) |
+| CITA-C | Textual **hasta 40** palabras: comillas + (p. x) o s/n |
+| CITA-L | **>40**: bloque aparte, 10 pt, sencillo, sangría 1,27 **izq. y der.**, sin comillas |
+| CITA-REF | Toda cita está en REFERENCIAS y toda referencia está citada |
+| REFS | Página nueva · alfabética · sencillo + 15 pt · francesa 1,27 · justificada · con año |
+P1: TABLAS (solo líneas horizontales) · SUBR (sin subrayado) · RESUMEN (≤250) · PCLAVE (≤5 alfabéticos). P2: GERUNDIO.
+
 ## F · Formato
 | ID | Regla |
 |---|---|

@@ -1,0 +1,60 @@
+{
+  "_nota": "Fuente única de reglas numéricas. La usan crear_plantillas.py y verificar_docx.py. Si una norma cambia, edita AQUÍ y regenera.",
+  "UPEL": {
+    "nombre": "UPEL 7.ª ed.",
+    "pagina": {"ancho_cm": 21.59, "alto_cm": 27.94, "margen_cm": 2.54, "margen_izq_encuadernado_cm": 3.0},
+    "fuentes": {"digital": {"Calibri": 12, "Arial": 12, "Minion Pro": 12}, "impreso": {"Times New Roman": 12, "Georgia": 12}},
+    "interlineado": 1.5, "esp_parrafo_pt": 18, "alineacion": "justify", "sangria_cm": 1.27,
+    "num_pagina": {"ubicacion": "footer", "alineacion": "right", "visible_desde": "Introducción"},
+    "cita_corta_max_palabras": 40, "cita_larga_desde_palabras": 41, "cita_larga_max_palabras": 500,
+    "cita_larga": {"tam": 10, "interlineado": 1.0, "izq_cm": 1.27, "der_cm": 1.27, "antes_pt": 18, "despues_pt": 18},
+    "referencias": {"interlineado": 1.0, "despues_pt": 15, "francesa_cm": 1.27, "alineacion": "justify", "tam_aceptados": [10, 12]},
+    "titulos": {
+      "1": {"alin": "center", "negrita": true, "cursiva": false, "mayusculas": true, "sangria_cm": 0, "antes_pt": 36, "despues_pt": 36},
+      "2": {"alin": "left", "negrita": true, "cursiva": false, "mayusculas": false, "sangria_cm": 0, "antes_pt": 18, "despues_pt": 18},
+      "3": {"alin": "left", "negrita": true, "cursiva": true, "mayusculas": false, "sangria_cm": 0, "antes_pt": 18, "despues_pt": 18},
+      "4": {"alin": "left", "negrita": true, "cursiva": true, "mayusculas": false, "sangria_cm": 1.27, "continua_en_linea": true},
+      "5": {"alin": "left", "negrita": false, "cursiva": true, "mayusculas": false, "sangria_cm": 1.27, "continua_en_linea": true}
+    },
+    "resumen_max_palabras": 250, "descriptores_max": 5, "subrayado_permitido": false
+  },
+  "APA7": {
+    "nombre": "APA 7.ª ed.",
+    "pagina": {"ancho_cm": 21.59, "alto_cm": 27.94, "margen_cm": 2.54, "margen_izq_encuadernado_cm": 2.54},
+    "fuentes": {"unica": {"Times New Roman": 12, "Georgia": 11, "Calibri": 11, "Arial": 11, "Lucida Sans Unicode": 10, "Computer Modern": 10}},
+    "interlineado": 2.0, "esp_parrafo_pt": 0, "alineacion": "left", "sangria_cm": 1.27,
+    "num_pagina": {"ubicacion": "header", "alineacion": "right", "visible_desde": "portada"},
+    "cita_corta_max_palabras": 39, "cita_larga_desde_palabras": 40, "cita_larga_max_palabras": 99999,
+    "cita_larga": {"tam": null, "interlineado": 2.0, "izq_cm": 1.27, "der_cm": 0, "antes_pt": 0, "despues_pt": 0},
+    "referencias": {"interlineado": 2.0, "despues_pt": 0, "francesa_cm": 1.27, "alineacion": "left", "tam_aceptados": null},
+    "titulos": {
+      "1": {"alin": "center", "negrita": true, "cursiva": false, "mayusculas": false, "sangria_cm": 0, "antes_pt": 0, "despues_pt": 0},
+      "2": {"alin": "left", "negrita": true, "cursiva": false, "mayusculas": false, "sangria_cm": 0, "antes_pt": 0, "despues_pt": 0},
+      "3": {"alin": "left", "negrita": true, "cursiva": true, "mayusculas": false, "sangria_cm": 0, "antes_pt": 0, "despues_pt": 0},
+      "4": {"alin": "left", "negrita": true, "cursiva": false, "mayusculas": false, "sangria_cm": 1.27, "continua_en_linea": true},
+      "5": {"alin": "left", "negrita": true, "cursiva": true, "mayusculas": false, "sangria_cm": 1.27, "continua_en_linea": true}
+    },
+    "resumen_max_palabras": 250, "subrayado_permitido": true
+  },
+  "REVISTA": {
+    "nombre": "Artículo de revista",
+    "pagina": {"ancho_cm": 21.59, "alto_cm": 27.94, "margen_cm": 2.54, "margen_izq_encuadernado_cm": 2.54},
+    "fuentes": {"unica": {"Times New Roman": 12, "Arial": 11}},
+    "interlineado": 2.0, "esp_parrafo_pt": 0, "alineacion": "justify", "sangria_cm": 1.27,
+    "num_pagina": {"ubicacion": "header", "alineacion": "right", "visible_desde": "portada"},
+    "cita_corta_max_palabras": 39, "cita_larga_desde_palabras": 40, "cita_larga_max_palabras": 99999,
+    "cita_larga": {"tam": null, "interlineado": 2.0, "izq_cm": 1.27, "der_cm": 0, "antes_pt": 0, "despues_pt": 0},
+    "referencias": {"interlineado": 1.0, "despues_pt_min": 12, "francesa_cm": 1.27, "alineacion": "left", "tam_aceptados": null},
+    "titulos": {
+      "1": {"alin": "center", "negrita": true, "cursiva": false, "mayusculas": false, "sangria_cm": 0, "antes_pt": 0, "despues_pt": 0},
+      "2": {"alin": "left", "negrita": true, "cursiva": false, "mayusculas": false, "sangria_cm": 0, "antes_pt": 0, "despues_pt": 0},
+      "3": {"alin": "left", "negrita": true, "cursiva": true, "mayusculas": false, "sangria_cm": 0, "antes_pt": 0, "despues_pt": 0}
+    },
+    "resumen_palabras": [150, 250], "palabras_clave": [4, 6], "declaracion_ia_obligatoria": true, "subrayado_permitido": true
+  },
+  "_controles": {
+    "P0": ["PAG", "FUENTE", "INTER", "ALIN", "SANG", "NUM", "TIT", "CITA-C", "CITA-L", "CITA-REF", "REFS", "IA-DECL (solo REVISTA)"],
+    "P1": ["TABLAS", "SUBR", "RESUMEN", "PCLAVE"],
+    "P2": ["GERUNDIO"]
+  }
+}

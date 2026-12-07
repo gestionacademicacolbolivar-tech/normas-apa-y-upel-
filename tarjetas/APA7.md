@@ -6,6 +6,22 @@ fuente: Guía normas-apa.org (57 pp.) + Manual Javeriano (37 pp.)
 # TARJETA APA 7 (perfil activo)
 > **REGLA ANTI-CONFUSIÓN:** aplica SOLO lo de esta tarjeta. No uses 1,5 ni justificado ni n.º abajo (UPEL) ni paráfrasis restringida (Revista). Si falta un dato → `[VERIFICAR]`.
 
+## 🔴 P0 · NO NEGOCIABLES (cierra todos antes de entregar; códigos = los del verificador)
+| Cód. | Debe cumplirse (APA 7) |
+|---|---|
+| PAG | Carta · márgenes 2,54 |
+| FUENTE | Una sola: TNR 12 · Georgia 11 · Calibri 11 · Arial 11 · Lucida Sans Unicode 10 · Computer Modern 10 |
+| INTER | **Doble** en todo · **0 pt** extra entre párrafos |
+| ALIN | **Izquierda** (no justificar) |
+| SANG | 1,27 cm en 1.ª línea |
+| NUM | **Arriba a la derecha**, todas las páginas (portada = 1) |
+| TIT | N1–N5 (ver T) con niveles consecutivos |
+| CITA-C | **<40** palabras: comillas + (p. x) |
+| CITA-L | **≥40**: bloque, sangría **solo izq.** 1,27, sin comillas, doble espacio |
+| CITA-REF | Toda cita ↔ referencia |
+| REFS | Página nueva · alfabética · doble · francesa 1,27 · sin ciudad/país · con año |
+P1: TABLAS · RESUMEN (≤250) · PCLAVE.
+
 ## F · Formato
 | ID | Regla |
 |---|---|

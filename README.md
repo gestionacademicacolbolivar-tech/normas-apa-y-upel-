@@ -28,13 +28,27 @@ Repositorio para **aplicar normas con una IA gastando pocos tokens**.
 | Revista · Turnitin e IA | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/articulos_revista/05_revision_turnitin_ia.md |
 | Plantillas de declaraciones | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas/declaraciones.md |
 
+| — | — |
+| Protocolo | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/PROTOCOLO.md |
+| Ejemplos ✔/✘ | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/EJEMPLOS.md |
+| Plantilla UPEL digital (.docx) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/PLANTILLA_UPEL_digital.docx |
+| Plantilla UPEL impreso (.docx) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/PLANTILLA_UPEL_impreso.docx |
+| Plantilla APA 7 (.docx) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/PLANTILLA_APA7.docx |
+| Plantilla REVISTA (.docx) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/PLANTILLA_REVISTA.docx |
+| Pegar UPEL (tarjeta+protocolo+ejemplos) | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/compilados/PEGAR_UPEL.md |
+| Pegar APA 7 | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/compilados/PEGAR_APA7.md |
+| Pegar REVISTA | https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/compilados/PEGAR_REVISTA.md |
+
 ## Estructura
 | Nivel | Carpeta | Para qué |
 |---|---|---|
 | 0 | `INDEX.md` | Menú |
 | 1 | `tarjetas/` | Una tarjeta autosuficiente por norma + comparativa |
 | 2 | `upel/`, `apa7/`, `articulos_revista/`, `plantillas/` | Detalle por tema |
-| 3 | `compilados/` | Un perfil completo en un archivo |
+| 3 | `compilados/` | `PEGAR_<norma>` (tarjeta+protocolo+ejemplos) y `COMPILADO_<norma>` (todo el detalle) |
+| ★ | `plantillas_word/` | Plantillas Word con el formato ya configurado |
+| ★ | `herramientas/` | `verificar_docx.py` (informe ✔/✘), `crear_plantillas.py`, `reglas.json` |
+| ★ | `pruebas/` | Documento con errores sembrados + prueba de regresión |
 | 4 | `fuentes_md/`, `originales/` | Conversión fiel y PDF/DOCX originales (solo verificar) |
 
 Prompt listo para copiar: [`PROMPT_MAESTRO_NORMAS.md`](PROMPT_MAESTRO_NORMAS.md).

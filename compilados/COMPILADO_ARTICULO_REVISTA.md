@@ -283,6 +283,54 @@ Comunicaciones personales · menciones generales de un sitio web o publicación 
 **Declaración de originalidad y cesión de derechos:** El autor declara que el presente artículo es un trabajo original e inédito, no ha sido publicado anteriormente ni se encuentra en proceso de evaluación en otra revista. El autor cede los derechos de publicación a la revista, conservando los derechos morales sobre el trabajo y pudiendo difundirlo en repositorios institucionales una vez publicada la versión final.
 
 
+<!-- ===== plantillas/ficha_autor.md ===== -->
+# Ficha del autor (pegar en el prompt)
+
+```text
+Autor (Apellidos, Nombres):
+Tutor (Apellidos, Nombres):
+Institución / Instituto Pedagógico:
+Programa de postgrado:
+Línea de investigación:
+Título del trabajo (≤25 palabras en UPEL):
+Tipo de producto y grado al que opta:
+Ciudad, mes y año:
+ORCID / correo (solo REVISTA):
+Entrega: digital | impreso   ·   Encuadernado: sí | no
+```
+
+
+<!-- ===== plantillas/informe_cumplimiento.md ===== -->
+# Informe de cumplimiento — [norma] — [archivo]
+
+**Perfil:** [UPEL | APA7 | REVISTA] · **Entrega:** [digital|impreso] · **Estado P0:** [APTO | NO APTO]
+
+| Código | Prio | Regla | ✔/✘/? | Evidencia (valor medido, fragmento o página) |
+|---|---|---|---|---|
+| PAG | P0 | Carta, márgenes | | |
+| FUENTE | P0 | Tipo y tamaño | | |
+| INTER | P0 | Interlineado y espacio entre párrafos | | |
+| ALIN | P0 | Alineación | | |
+| SANG | P0 | Sangría 1.ª línea | | |
+| NUM | P0 | N.º de página (lugar y visibilidad) | | |
+| TIT | P0 | Títulos por niveles | | |
+| CITA-C | P0 | Citas cortas con página | | |
+| CITA-L | P0 | Citas largas en bloque | | |
+| CITA-REF | P0 | Cita ↔ referencia | | |
+| REFS | P0 | Formato de la lista | | |
+| IA-DECL | P0 (REVISTA) | Declaración de IA | | |
+| TABLAS / SUBR / RESUMEN / PCLAVE | P1 | | | |
+
+## Cambios realizados
+| Ubicación | Antes | Después | Código |
+|---|---|---|---|
+
+## Pendientes `[VERIFICAR]`
+- 
+
+> Regla: un ✔ sin evidencia no vale; márcalo `?`.
+
+
 <!-- ===== plantillas/tabla_comunicacion_personal_y_siglas.md ===== -->
 # Modelos rápidos
 

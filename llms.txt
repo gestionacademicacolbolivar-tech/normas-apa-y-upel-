@@ -5,3 +5,7 @@
 - Artículo de revista: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/REVISTA.md
 - Menú: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/INDEX.md
 - Comparativa: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/COMPARATIVA.md
+- Protocolo (obligatorio): https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/PROTOCOLO.md
+- Ejemplos: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/tarjetas/EJEMPLOS.md
+- Plantillas Word: https://raw.githubusercontent.com/gestionacademicacolbolivar-tech/normas-apa-y-upel-/main/plantillas_word/
+- Verificador: herramientas/verificar_docx.py (python-docx)
